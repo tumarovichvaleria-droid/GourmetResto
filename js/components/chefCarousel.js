@@ -1,4 +1,4 @@
-// components/chefCarousel.js
+
 
 export function initChefCarousel() {
     const track = document.querySelector('.chef__track');
@@ -10,7 +10,7 @@ export function initChefCarousel() {
 
     let index = 0;
 
-    const getCardWidth = () => cards[0].clientWidth + 20; // если есть gap
+    const getCardWidth = () => cards[0].clientWidth + 20; 
     const maxIndex = cards.length - 1;
 
     const update = () => {
@@ -31,6 +31,5 @@ export function initChefCarousel() {
         }
     });
 
-    // Пересчёт при ресайзе
     window.addEventListener('resize', update);
 }

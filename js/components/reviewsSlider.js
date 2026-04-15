@@ -1,4 +1,4 @@
-// components/reviewsSlider.js
+
 
 export function initReviewsSlider() {
     const viewport = document.querySelector('.reviews__viewport');
@@ -8,7 +8,7 @@ export function initReviewsSlider() {
 
     if (!viewport || !btnPrev || !btnNext || cards.length <= 1) return;
 
-    const getStep = () => cards[0].offsetWidth + 24; // gap = 24px
+    const getStep = () => cards[0].offsetWidth + 24; 
 
     btnNext.addEventListener('click', () => {
         viewport.scrollBy({

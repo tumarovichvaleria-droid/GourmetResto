@@ -1,25 +1,23 @@
-import { StorageService } from '../utils/localStorage.js';
+import { StorageService } from '../utils/localStorage2.js';
 
 export function initPromoManager() {
-    // Создаём хранилище
+   
     const promoStorage = new StorageService('promoList');
 
-    // Ищем элементы в DOM
+   
     const list = document.getElementById('promoList');
     const addBtn = document.querySelector('.promo-add-btn');
     const template = document.getElementById('promoItemTemplate');
     const modalTemplate = document.getElementById('promoModalTemplate');
 
-    // Если блока нет — просто выходим, ничего не ломаем
+   
     if (!list || !addBtn || !template || !modalTemplate) return;
 
-    // Загружаем акции
+  
     let promos = promoStorage.getAll();
     let editingId = null;
 
-    // -----------------------------
-    // МОДАЛЬНОЕ ОКНО
-    // -----------------------------
+   
     const openModal = (title, text = '') => {
         const modalNode = modalTemplate.content.cloneNode(true);
         const modal = modalNode.querySelector('.promo-modal');
@@ -41,12 +39,12 @@ export function initPromoManager() {
             if (!value) return;
 
             if (editingId) {
-                // Редактирование
+               
                 const item = promos.find(p => p.id === editingId);
                 if (item) item.text = value;
                 editingId = null;
             } else {
-                // Добавление
+               
                 promos.push({
                     id: Date.now(),
                     text: value
@@ -59,9 +57,8 @@ export function initPromoManager() {
         };
     };
 
-    // -----------------------------
-    // СОЗДАНИЕ ЭЛЕМЕНТА АКЦИИ
-    // -----------------------------
+  
+
     const createPromoElement = (item) => {
         const node = template.content.cloneNode(true);
         const root = node.querySelector('.promo');
@@ -86,22 +83,18 @@ export function initPromoManager() {
         return node;
     };
 
-    // -----------------------------
-    // РЕНДЕР
-    // -----------------------------
+  
     const render = () => {
         list.innerHTML = '';
         promos.forEach(item => list.appendChild(createPromoElement(item)));
     };
 
-    // -----------------------------
-    // ДОБАВЛЕНИЕ АКЦИИ
-    // -----------------------------
+ 
     addBtn.onclick = () => {
         editingId = null;
         openModal('Добавить акцию');
     };
 
-    // Первый рендер
+   
     render();
 }

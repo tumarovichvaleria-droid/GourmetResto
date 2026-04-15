@@ -1,4 +1,4 @@
-// utils/notifications.js
+
 
 export const showNotification = (text, type = 'success', duration = 3500) => {
     const box = document.createElement('div');

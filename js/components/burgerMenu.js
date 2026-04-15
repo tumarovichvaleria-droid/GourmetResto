@@ -1,4 +1,4 @@
-// components/burgerMenu.js
+
 
 export function initBurgerMenu() {
     const burger = document.querySelector('.header__burger');

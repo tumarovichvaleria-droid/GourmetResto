@@ -1,6 +1,4 @@
-// utils/validation.js
 
-// --- Примитивные проверки ---
 
 export const validatePhone = (phone) =>
     /^\+375\d{9}$/.test(phone?.replace(/[\s()-]/g, "") || "");
@@ -17,10 +15,10 @@ export const validateWorkingHours = (time) => {
     if (!time) return false;
     const [h, m] = time.split(':').map(Number);
     const minutes = h * 60 + m;
-    return minutes >= 720 && minutes <= 1439; // 12:00–23:59
+    return minutes >= 720 && minutes <= 1439; 
 };
 
-// --- Основная валидация формы ---
+
 
 export const validateReservationForm = (data) => {
     const errors = {};

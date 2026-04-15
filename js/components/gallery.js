@@ -1,4 +1,4 @@
-// components/gallery.js
+
 
 export function initGallery() {
     const track = document.querySelector('.about__gallery-track');

@@ -1,4 +1,3 @@
-// components/menuCategories.js
 
 export function initMenuCategories() {
     const buttons = [...document.querySelectorAll('.menu__category')];
@@ -23,6 +22,6 @@ export function initMenuCategories() {
         });
     });
 
-    // Активируем первую категорию по умолчанию
+   
     switchCategory(buttons[0]);
 }

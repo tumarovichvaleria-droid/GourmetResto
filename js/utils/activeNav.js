@@ -1,6 +1,4 @@
-/**
- * Инициализирует подсветку активного пункта меню при скролле
- */
+
 export function initActiveNav() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.header__nav-link');
